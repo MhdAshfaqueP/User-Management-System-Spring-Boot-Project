@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register User</title>
+
+    <style>
+        .home-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background-color: #2f3e5c;
+    color: #ffffff;
+    padding: 8px 14px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.home-btn:hover {
+    background-color: #24314a;
+}
+
+.nav {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.nav a {
+    display: inline-block;
+    margin: 0 8px;
+    padding: 8px 14px;
+    background-color: #ffffff;
+    color: #2f3e5c;
+    text-decoration: none;
+    border: 1px solid #2f3e5c;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    background-color: #2f3e5c;
+    color: #ffffff;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f5f7;
+    padding: 40px;
+    margin: 0;
+}
+
+h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+form {
+    background-color: #ffffff;
+    padding: 20px;
+    width: 360px;
+    margin: auto;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background-color: #2f3e5c;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #24314a;
+}
+
+.msg {
+    width: 360px;
+    margin: 20px auto;
+    padding: 12px;
+    text-align: center;
+    border-radius: 4px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    background-color: #ffffff;
+}
+
+.success {
+    color: #1e7e34;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/register">Register</a>
+    <a href="/view">View</a>
+    <a href="/search">Search</a>
+    <a href="/edit">Edit</a>
+    <a href="/delete">Delete</a>
+</div>
+
+<a href="/" class="home-btn">Home</a>
+
+<h2>Register User</h2>
+
+<form th:action="@{/saveUser}" th:object="${user}" method="post">
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" placeholder="Enter name" required>
+
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" placeholder="Enter email" required>
+
+    <label>Country:</label>
+    <input type="text" th:field="*{country}" placeholder="Enter country" required>
+
+    <button type="submit">Register</button>
+</form>
+
+<div th:if="${message}" class="msg success" th:text="${message}"></div>
+
+</body>
+</html>

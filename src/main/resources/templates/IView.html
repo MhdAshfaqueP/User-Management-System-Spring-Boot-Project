@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View All Users</title>
+
+    <style>
+        .home-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background-color: #2f3e5c;
+    color: #ffffff;
+    padding: 8px 14px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.home-btn:hover {
+    background-color: #24314a;
+}
+
+.nav {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.nav a {
+    display: inline-block;
+    margin: 0 8px;
+    padding: 8px 14px;
+    background-color: #ffffff;
+    color: #2f3e5c;
+    text-decoration: none;
+    border: 1px solid #2f3e5c;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    background-color: #2f3e5c;
+    color: #ffffff;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f5f7;
+    padding: 40px;
+    margin: 0;
+}
+
+h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+table {
+    width: 85%;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+th {
+    background-color: #2f3e5c;
+    color: #ffffff;
+}
+
+tr:nth-child(even) {
+    background-color: #f4f6f9;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.empty-msg {
+    text-align: center;
+    padding: 16px;
+    color: #c82333;
+    font-weight: 600;
+}
+        .modal {
+    display: none;              /* hidden by default */
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 16px 18px;
+    border-radius: 8px;
+    width: 260px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+
+.modal-box p {
+    margin: 0 0 14px;
+    font-size: 15px;
+    color: #333;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.actions button {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cancel {
+    background: #e5e7eb;
+}
+
+.delete {
+    background: #ef4444;
+    color: #fff;
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/register">Register</a>
+    <a href="/view">View</a>
+    <a href="/search">Search</a>
+    <a href="/edit">Edit</a>
+    <a href="/delete">Delete</a>
+</div>
+
+<a href="/" class="home-btn">Home</a>
+
+<h2>All Registered Users</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Country</th>
+        <th>Action</th>
+    </tr>
+
+    <tbody>
+    <tr th:each="usr : ${users}" th:id="'row-' + ${usr.id}">
+        <td th:text="${usr.id}"></td>
+        <td th:text="${usr.name}"></td>
+        <td th:text="${usr.country}"></td>
+        <td th:text="${usr.email}"></td>
+        <td>
+            <button type="button"
+                    th:onclick="'deleteUser(' + ${usr.id} + ')'">
+                Delete
+            </button>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div id="deleteModal" class="modal">
+    <div class="modal-box">
+        <p>Delete this user?</p>
+        <div class="actions">
+            <button class="cancel" onclick="closeModal()">Cancel</button>
+            <button class="delete" onclick="confirmDelete()">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let deleteId;
+
+    function deleteUser(id) {
+        deleteId = id;
+        document.getElementById("deleteModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("deleteModal").style.display = "none";
+    }
+
+    function confirmDelete() {
+        fetch('/delete/' + deleteId, { method: 'DELETE' })
+            .then(() => {
+                document.getElementById('row-' + deleteId).remove();
+                closeModal();
+            });
+    }
+</script>
+
+
+</body>
+</html>

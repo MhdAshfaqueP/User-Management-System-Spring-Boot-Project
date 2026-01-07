@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit User</title>
+
+    <style>
+        .home-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background-color: #2f3e5c;
+    color: #ffffff;
+    padding: 8px 14px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.home-btn:hover {
+    background-color: #24314a;
+}
+
+.nav {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.nav a {
+    display: inline-block;
+    margin: 0 8px;
+    padding: 8px 14px;
+    background-color: #ffffff;
+    color: #2f3e5c;
+    text-decoration: none;
+    border: 1px solid #2f3e5c;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.nav a:hover {
+    background-color: #2f3e5c;
+    color: #ffffff;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f5f7;
+    padding: 40px;
+    margin: 0;
+}
+
+h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: normal;
+}
+
+h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+form {
+    background-color: #ffffff;
+    padding: 22px;
+    width: 380px;
+    margin: 20px auto;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background-color: #2f3e5c;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #24314a;
+}
+
+.msg {
+    width: 380px;
+    margin: 15px auto;
+    padding: 12px;
+    background-color: #f8d7da;
+    color: #721c24;
+    text-align: center;
+    border-radius: 4px;
+    border: 1px solid #f5c6cb;
+    font-size: 14px;
+}
+
+    </style>
+</head>
+
+<div class="nav">
+    <a href="/register">Register</a>
+    <a href="/view">View</a>
+    <a href="/search">Search</a>
+    <a href="/edit">Edit</a>
+    <a href="/delete">Delete</a>
+</div>
+<a href="/" class="home-btn">Home</a>
+
+<body>
+
+<h2>Edit User</h2>
+
+<!-- STEP 1: LOAD USER -->
+<form th:action="@{/loadUser}" method="post">
+    <h3>Enter User ID</h3>
+
+    <input type="number" name="id" placeholder="User ID" required>
+
+    <button type="submit">Load User</button>
+</form>
+
+<!-- MESSAGE -->
+<div th:if="${message}" class="msg" th:text="${message}"></div>
+
+<!-- STEP 2: EDIT USER -->
+<form th:if="${user}" th:action="@{/updateUser}" method="post">
+
+    <input type="hidden" name="id" th:value="${user.id}">
+
+    <label>Name</label>
+    <input type="text" name="name" th:value="${user.name}" required>
+
+    <label>Email</label>
+    <input type="email" name="email" th:value="${user.email}" required>
+
+    <label>Country</label>
+    <input type="text" name="country" th:value="${user.country}" required>
+
+    <button type="submit">Update User</button>
+</form>
+
+</body>
+</html>
+
